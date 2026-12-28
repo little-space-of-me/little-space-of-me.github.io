@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#fdfbf9">
+<title>小小天地 · 目录</title>
+<link rel="icon" href="/feather.svg">
+<link rel="stylesheet" href="/style.css">
+<script>try{if(localStorage.sky==='night')document.documentElement.dataset.sky='night';document.documentElement.dataset.size=localStorage.typeSize||'medium'}catch{}</script>
+<script src="/read.js" defer></script>
+</head>
+<body id="top" class="home">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-6.2-2.4-10-1.4V19c3.8-1 8-.2 10 1.4 2-1.6 6.2-2.4 10-1.4V4.6C18.2 3.6 14 4.4 12 6Z M12 6v14"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="stars" viewBox="0 0 104 32"><path d="M52 0Q53 15 63 16 53 17 52 32 51 17 41 16 51 15 52 0Z"/><path id="little" d="M25 9Q25 15 30 16 25 17 25 23 25 17 20 16 25 15 25 9ZM79 9Q79 15 84 16 79 17 79 23 79 17 74 16 79 15 79 9Z"/></symbol>
+</svg>
+<header>
+<nav aria-label="文集与阅读">
+<a class="name" href="/"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
+<div class="tools">
+
+<button id="font" aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">Aa</button>
+<button id="mode" aria-label="夜间模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+</div></nav>
+</header>
+<main>
+
+<div class="cover">
+<picture><source media="(max-width: 700px)" srcset="/chapel.png"><img fetchpriority="high" src="/winter.png" alt=""></picture>
+<div class="title">
+<h1>文章目录</h1>
+<div class="meta" aria-hidden="true"><svg class="stars"><use href="#stars"/></svg></div>
+</div>
+</div>
+<section aria-label="文章" class="entries">
+<a class="story" href="/prayer/" aria-labelledby="prayer-title">
+<img alt="" src="/journal.png" width="1536" height="1024">
+<div class="summary">
+<div class="byline"><span>祷告</span><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+<h2 id="prayer-title">上帝，你为什么让我如此撕裂？</h2>
+<p>我只是想要平安。我只是想要公义。<br>我只是想在受到伤害的时候，知道你在那里。</p>
+<span class="more"><svg aria-hidden="true"><use href="#pages"/></svg>阅读全文</span>
+</div>
+</a>
+<a class="story" href="/hymn/" aria-labelledby="hymn-title">
+<img class="hymn-art" alt="" src="/hymn/spring.png" width="1536" height="1024">
+<div class="summary">
+<div class="byline"><span>哀歌</span><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+<h2 id="hymn-title">他们仍在唱诗</h2>
+<p>上帝啊，在众人赞美你的声音里，<br>你可曾听见我的哭泣？</p>
+<span class="more"><svg aria-hidden="true"><use href="#pages"/></svg>阅读全文</span>
+</div>
+</a>
+</section>
+<div class="endmark" aria-hidden="true"><svg class="stars"><use href="#stars"/></svg></div>
+</main>
+<dialog id="prefs" aria-labelledby="pt"><div class="dialoghead"><h2 id="pt">阅读设置</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<fieldset><legend>正文字号</legend><div class="choices"><button data-opt="small">小</button><button data-opt="medium">标准</button><button data-opt="large">大</button><button data-opt="extra">特大</button></div></fieldset>
+<fieldset><legend>字体</legend><div class="choices"><button data-face="serif">宋体</button><button data-face="sans">黑体</button></div></fieldset>
+</dialog>
+</body></html>
