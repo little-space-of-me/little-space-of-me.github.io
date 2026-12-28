@@ -1,0 +1,468 @@
+name: Import the two published essays
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  copy:
+    if: github.repository == 'little-space-of-me/little-space-of-me.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the original artwork and static pages once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -e docs ]; then
+            echo 'Site already exists. Skipping.'
+            exit 0
+          fi
+          mkdir -p docs/prayer docs/hymn
+          cd docs
+          site='https://xiaoxiao-tiandi-notes.jaunty-duck-6007.chatgpt.site'
+          for asset in chapel.png journal.png winter.png hymn/pews.png hymn/spring.png; do
+            curl --fail --silent --show-error --max-time 40 --retry 2 "$site/$asset" -o "$asset"
+          done
+          cat > index.html <<'END_FILE'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="noindex,nofollow">
+          <meta name="theme-color" content="#fdfbf9">
+          <title>小小天地 · 目录</title>
+          <link rel="icon" href="/feather.svg">
+          <link rel="stylesheet" href="/style.css">
+          <script>try{if(localStorage.sky==='night')document.documentElement.dataset.sky='night';document.documentElement.dataset.size=localStorage.typeSize||'medium'}catch{}</script>
+          <script src="/read.js" defer></script>
+          </head>
+          <body id="top" class="home">
+          <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-6.2-2.4-10-1.4V19c3.8-1 8-.2 10 1.4 2-1.6 6.2-2.4 10-1.4V4.6C18.2 3.6 14 4.4 12 6Z M12 6v14"/></symbol>
+          <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+          <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+          <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+          <symbol id="stars" viewBox="0 0 104 32"><path d="M52 0Q53 15 63 16 53 17 52 32 51 17 41 16 51 15 52 0Z"/><path id="little" d="M25 9Q25 15 30 16 25 17 25 23 25 17 20 16 25 15 25 9ZM79 9Q79 15 84 16 79 17 79 23 79 17 74 16 79 15 79 9Z"/></symbol>
+          </svg>
+          <header>
+          <nav aria-label="文集与阅读">
+          <a class="name" href="/"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
+          <div class="tools">
+
+          <button id="font" aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">Aa</button>
+          <button id="mode" aria-label="夜间模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+          </div></nav>
+          </header>
+          <main>
+
+          <div class="cover">
+          <picture><source media="(max-width: 700px)" srcset="/chapel.png"><img fetchpriority="high" src="/winter.png" alt=""></picture>
+          <div class="title">
+          <h1>文章目录</h1>
+          <div class="meta" aria-hidden="true"><svg class="stars"><use href="#stars"/></svg></div>
+          </div>
+          </div>
+          <section aria-label="文章" class="entries">
+          <a class="story" href="/prayer/" aria-labelledby="prayer-title">
+          <img alt="" src="/journal.png" width="1536" height="1024">
+          <div class="summary">
+          <div class="byline"><span>祷告</span><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+          <h2 id="prayer-title">上帝，你为什么让我如此撕裂？</h2>
+          <p>我只是想要平安。我只是想要公义。<br>我只是想在受到伤害的时候，知道你在那里。</p>
+          <span class="more"><svg aria-hidden="true"><use href="#pages"/></svg>阅读全文</span>
+          </div>
+          </a>
+          <a class="story" href="/hymn/" aria-labelledby="hymn-title">
+          <img class="hymn-art" alt="" src="/hymn/spring.png" width="1536" height="1024">
+          <div class="summary">
+          <div class="byline"><span>哀歌</span><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+          <h2 id="hymn-title">他们仍在唱诗</h2>
+          <p>上帝啊，在众人赞美你的声音里，<br>你可曾听见我的哭泣？</p>
+          <span class="more"><svg aria-hidden="true"><use href="#pages"/></svg>阅读全文</span>
+          </div>
+          </a>
+          </section>
+          <div class="endmark" aria-hidden="true"><svg class="stars"><use href="#stars"/></svg></div>
+          </main>
+          <dialog id="prefs" aria-labelledby="pt"><div class="dialoghead"><h2 id="pt">阅读设置</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+          <fieldset><legend>正文字号</legend><div class="choices"><button data-opt="small">小</button><button data-opt="medium">标准</button><button data-opt="large">大</button><button data-opt="extra">特大</button></div></fieldset>
+          <fieldset><legend>字体</legend><div class="choices"><button data-face="serif">宋体</button><button data-face="sans">黑体</button></div></fieldset>
+          </dialog>
+          </body></html>
+          END_FILE
+          cat > prayer/index.html <<'END_FILE'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="noindex,nofollow">
+          <meta name="theme-color" content="#fdfbf9">
+          <title>上帝，你为什么让我如此撕裂？ · 小小天地</title>
+          <link rel="icon" href="/feather.svg">
+          <link rel="stylesheet" href="/style.css">
+          <script>try{if(localStorage.sky==='night')document.documentElement.dataset.sky='night';document.documentElement.dataset.size=localStorage.typeSize||'medium'}catch{}</script>
+          <script src="/read.js" defer></script>
+          </head>
+          <body id="top">
+          <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-6.2-2.4-10-1.4V19c3.8-1 8-.2 10 1.4 2-1.6 6.2-2.4 10-1.4V4.6C18.2 3.6 14 4.4 12 6Z M12 6v14"/></symbol>
+          <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+          <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+          <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+          <symbol id="stars" viewBox="0 0 104 32"><path d="M52 0Q53 15 63 16 53 17 52 32 51 17 41 16 51 15 52 0Z"/><path id="little" d="M25 9Q25 15 30 16 25 17 25 23 25 17 20 16 25 15 25 9ZM79 9Q79 15 84 16 79 17 79 23 79 17 74 16 79 15 79 9Z"/></symbol>
+          </svg>
+          <header>
+          <nav aria-label="文集与阅读">
+          <a class="name" href="/"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
+          <div class="tools">
+          <a id="list" href="/"><svg aria-hidden="true"><use href="#pages"/></svg>目录</a><span class="split"></span>
+          <button id="font" aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">Aa</button>
+          <button id="mode" aria-label="夜间模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+          </div></nav>
+          </header>
+          <main>
+          <article>
+          <div class="cover">
+          <picture><source media="(max-width: 700px)" srcset="/chapel.png"><img fetchpriority="high" src="/winter.png" alt=""></picture>
+          <div class="title">
+          <h1>上帝，<wbr>你为什么让我如此撕裂？</h1>
+          <div class="meta"><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+          </div>
+          </div>
+          <div class="writing">
+          <p>上帝，你为什么让我如此撕裂？</p>
+          <p>为什么要让我面对<br class="small">一个如此艰难的选择？</p>
+          <p>你给了我那么多的恩典，<br class="small">多到让我无法轻易否认你的存在；<br>却又允许我经历地狱一般的痛苦，<br class="small">让我无法发自内心地向你感恩。</p>
+          <p>每当我想要离开你的时候，<wbr>我就会想起那些曾经让我如此确信你爱我的时刻。</p>
+          <p>每当我想要重新相信你的时候，<br class="small">我又会想起那个冬夜。</p>
+          <p>我不知道该如何理解这样的你。</p>
+          <p>你似乎在我人生中许多并不那么重要的事情上，<br>给予了我远超过所求的丰富。</p>
+          <p>可在我最需要你的那件事情上，<br class="small">你为什么如此沉默？</p>
+          <p>我从来没有要求自己一定要拥有多么显赫的成就，<br>多么丰厚的收入，多么令人羡慕的人生。</p>
+          <p>我只是想要平安。</p>
+          <p>我只是想要公义。</p>
+          <p>我只是想在受到伤害的时候，<br class="small">知道你在那里。</p>
+          <p>上帝，你知道我曾经有多么爱你吗？</p>
+          <p>你知道我曾经多么真诚地相信，<br>即使这个世界上所有人都离开我，我依然拥有你吗？</p>
+          <p>如今，我竟然连这一点都无法确定了。</p>
+          <p>我不知道该如何带着这些伤口继续爱你。</p>
+          <p>我也不知道该如何带着那些恩典彻底离开你。</p>
+          <p>我就这样站在信与不信之间，<wbr>站在感恩与怨恨之间，<br>站在曾经的自己与如今的自己之间。</p>
+          <p>我真的很累。</p>
+          <p>上帝，难道你不能允许我，<br>在承认你曾经给予我许多恩典的同时，<wbr>也承认我对你有那么深的失望吗？</p>
+          <p>难道我一定要从这两种真实之中，<br class="small">选择一个，否认另一个吗？</p>
+          </div>
+          </article>
+          <footer><svg aria-hidden="true" class="stars"><use href="#stars"/></svg><a href="/">返回目录</a><span class="sep" aria-hidden="true">·</span><a href="#top">回到篇首</a></footer>
+          </main>
+          <dialog id="prefs" aria-labelledby="pt"><div class="dialoghead"><h2 id="pt">阅读设置</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+          <fieldset><legend>正文字号</legend><div class="choices"><button data-opt="small">小</button><button data-opt="medium">标准</button><button data-opt="large">大</button><button data-opt="extra">特大</button></div></fieldset>
+          <fieldset><legend>字体</legend><div class="choices"><button data-face="serif">宋体</button><button data-face="sans">黑体</button></div></fieldset>
+          </dialog>
+          </body></html>
+          END_FILE
+          cat > hymn/index.html <<'END_FILE'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <meta name="robots" content="noindex,nofollow">
+          <meta name="theme-color" content="#fdfbf9">
+          <title>他们仍在唱诗 · 小小天地</title>
+          <link rel="icon" href="/feather.svg">
+          <link rel="stylesheet" href="/style.css">
+          <script>try{if(localStorage.sky==='night')document.documentElement.dataset.sky='night';document.documentElement.dataset.size=localStorage.typeSize||'medium'}catch{}</script>
+          <script src="/read.js" defer></script>
+          </head>
+          <body id="top" class="hymn">
+          <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <symbol id="pages" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-6.2-2.4-10-1.4V19c3.8-1 8-.2 10 1.4 2-1.6 6.2-2.4 10-1.4V4.6C18.2 3.6 14 4.4 12 6Z M12 6v14"/></symbol>
+          <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.4A9 9 0 0 1 9.6 3.3a9 9 0 1 0 11.1 11.1Z"/></symbol>
+          <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+          <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+          <symbol id="stars" viewBox="0 0 104 32"><path d="M52 0Q53 15 63 16 53 17 52 32 51 17 41 16 51 15 52 0Z"/><path id="little" d="M25 9Q25 15 30 16 25 17 25 23 25 17 20 16 25 15 25 9ZM79 9Q79 15 84 16 79 17 79 23 79 17 74 16 79 15 79 9Z"/></symbol>
+          </svg>
+          <header>
+          <nav aria-label="文集与阅读">
+          <a class="name" href="/"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
+          <div class="tools">
+          <a id="list" href="/"><svg aria-hidden="true"><use href="#pages"/></svg>目录</a><span class="split"></span>
+          <button id="font" aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">Aa</button>
+          <button id="mode" aria-label="夜间模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+          </div></nav>
+          </header>
+          <main>
+          <article>
+          <div class="cover">
+          <picture><source media="(max-width: 700px)" srcset="/hymn/spring.png"><img fetchpriority="high" src="/hymn/pews.png" alt="春日教堂里，众人站着唱诗，一位女子独坐在过道另一侧，身边放着一本诗本。"></picture>
+          <div class="title">
+          <h1>他们仍在唱诗</h1>
+          <div class="subtitle">为那个在圣殿中哭泣的女孩所作的哀歌</div>
+          <div class="meta"><time datetime="2026-12-28">2026 年 12 月 28 日</time></div>
+          </div>
+          </div>
+          <div class="writing">
+          <div class="verse">
+          <p>上帝啊，你可曾记得那年春天，在香槟的教会里，有一个女子独自哭泣。</p>
+          <p>从前，她也曾站在众人中间，欢喜地歌颂你的名字；<br>如今，她坐在众人中间，却找不到一个安慰她的人。</p>
+          <p>从前，她以服侍你为喜乐，以众弟兄姐妹为自己的家人；<br>如今，她的眼泪落在你的殿中，众人却默然无声。</p>
+          <p>他们仍在唱诗。</p>
+          <p>他们歌颂你的慈爱，称颂你的怜悯，<br>他们口中所唱的，都是她从前深信不疑的。</p>
+          </div>
+          <div class="pause">—</div>
+          <div class="verse">
+          <p>她的身体因药物而疲惫，她的心因失去往日的能力而忧伤。</p>
+          <p>她怀念从前的日子，怀念那些可以自由思考的夜晚，怀念自己曾经如此丰盛的生命力。</p>
+          <p>可有人对她说，她所怀念的，正是她的疾病；<br>她所痛苦的，才是她本来的模样。</p>
+          <p>上帝啊，你曾看顾她年幼的日子，你曾见过她在患难以先的模样。</p>
+          <p>她的聪慧，她的热情，她对这个世界无穷无尽的好奇，你岂不都知道吗？</p>
+          <p>为何如今，连她自己也开始怀疑这一切？</p>
+          <p>她在众人面前流泪，看见她的有许多，走近她的却没有一个。</p>
+          <p>他们仍在唱诗。</p>
+          </div>
+          <div class="pause">—</div>
+          <div class="verse">
+          <p>上帝啊，我也曾读过你的话语。</p>
+          <p>你教导我与喜乐的人同乐，与哀哭的人同哭。</p>
+          <p>那些年，我常常思想，当有人在我面前哭泣的时候，<br>我当怎样安慰他，怎样担当他的重担，怎样使他知道你仍然爱他。</p>
+          <p>可我从未想过，有一天，我竟成了那哀哭的人。</p>
+          <p>我在你的殿中等候，等候有人想起你曾经说过的话。</p>
+          <p>我等候一个脚步停在我的面前，等候一只手轻轻落在我的肩上，等候有人问我一句：</p>
+          <p>「你为何如此忧伤？」</p>
+          <p>一首诗歌唱完了。</p>
+          <p>他们又唱起了下一首。</p>
+          </div>
+          <div class="pause">—</div>
+          <div class="verse">
+          <p>上帝啊，在众人赞美你的声音里，你可曾听见我的哭泣？</p>
+          <p>在众人高举双手的时候，你可曾看见我低垂的脸？</p>
+          <p>他们歌颂你的信实，我却不知道该向何处寻找你；<br>他们因你的慈爱欢喜，我却在你的家中感到如此孤独。</p>
+          <p>我所亲爱的，你们为何离我如此遥远？</p>
+          <p>我所倚靠的上帝啊，你又在哪里？</p>
+          </div>
+          <div class="pause">—</div>
+          <div class="verse">
+          <p>后来，我离开了那城。</p>
+          <p>我往远方去，重新拾起我的学业，重新得回我曾经失去的能力。</p>
+          <p>我得了许多从前未曾有过的，也拥有了许多旁人所羡慕的。</p>
+          <p>可在许多个夜晚，我的心仍然回到那年春天。</p>
+          <p>我曾想带着今日所有的荣誉回到他们中间，<br>使他们知道，他们从前所轻看的女子，原来可以拥有怎样的人生。</p>
+          <p>如今，我却为自己的这个念头流泪。</p>
+          <p>难道她必须得着今日的一切，才配得那日的一点怜悯吗？</p>
+          <p>难道她必须先从患难中得胜，才有人愿意俯下身来，看看她的伤口吗？</p>
+          </div>
+          <div class="pause">—</div>
+          <div class="verse">
+          <p>上帝啊，若你允许我再回一次那年春天。</p>
+          <p>我愿将今日所有的荣誉留在殿外，空着双手，走到那个女子的面前。</p>
+          <p>我愿坐在她的身旁，听她诉说那些无人愿意听的苦楚。</p>
+          <p>我愿告诉她，我记得她从前的模样，也知道她今日的疼痛。</p>
+          <p>即使她终其一生无法得回所失去的，<br>即使她的患难没有一个值得向众人述说的结局，<br>我也愿意留在她的身边。</p>
+          <p>倘若众人仍要唱诗，就让他们唱吧。</p>
+          <p>上帝啊，请容我暂且放下手中的诗本。</p>
+          <p><strong>这一节，我不唱了。</strong></p>
+          <p><strong>我要与那哀哭的人同哭。</strong></p>
+          </div>
+          </div>
+          </article>
+          <footer><svg aria-hidden="true" class="stars"><use href="#stars"/></svg><a href="/">返回目录</a><span class="sep" aria-hidden="true">·</span><a href="#top">回到篇首</a></footer>
+          </main>
+          <dialog id="prefs" aria-labelledby="pt"><div class="dialoghead"><h2 id="pt">阅读设置</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+          <fieldset><legend>正文字号</legend><div class="choices"><button data-opt="small">小</button><button data-opt="medium">标准</button><button data-opt="large">大</button><button data-opt="extra">特大</button></div></fieldset>
+          <fieldset><legend>字体</legend><div class="choices"><button data-face="serif">宋体</button><button data-face="sans">黑体</button></div></fieldset>
+          </dialog>
+          </body></html>
+          END_FILE
+          cat > feather.svg <<'END_FILE'
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><g fill="none" stroke="#373853" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 35Q12 10 38 4C38 9 37 15 34 19L27 21L32 22Q24 33 10 34M4 41Q16 25 31 12M15 26L16 20M21 24L25 24"/></g></svg>
+          END_FILE
+          cat > read.js <<'END_FILE'
+          const $=s=>document.querySelector(s),root=document.documentElement;
+          const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+          function theme(night){
+           root.dataset.sky=night?'night':'day';
+           let label=night?'日间模式':'夜间模式';
+           $('#mode').title=label;
+           $('#mode').setAttribute('aria-label',label);
+           $('#mode use').setAttribute('href',night?'#sun':'#moon');
+           $('meta[name=theme-color]').content=night?'#171a2a':'#fdfbf9';
+          }
+          theme(root.dataset.sky==='night');
+          $('#mode').onclick=()=>{theme(root.dataset.sky!=='night');remember('sky',root.dataset.sky)};
+          function fontState(){
+           for(const b of document.querySelectorAll('.choices button')){
+            b.setAttribute('aria-pressed',b.dataset.opt?b.dataset.opt===(root.dataset.size||'medium'):b.dataset.face===(root.dataset.font||'serif'));
+           }
+          }
+          try{root.dataset.font=localStorage.readFace||'serif'}catch{}
+          fontState();
+          for(const b of document.querySelectorAll('.choices button'))b.onclick=()=>{
+           if(b.dataset.opt){root.dataset.size=b.dataset.opt;remember('typeSize',b.dataset.opt)}
+           else{root.dataset.font=b.dataset.face;remember('readFace',b.dataset.face)}
+           fontState()
+          };
+          {
+           const button='#font',id='#prefs';
+           let d=$(id);$(button).onclick=()=>d.showModal();
+           d.querySelector('button').onclick=()=>d.close();
+           d.onclick=e=>{if(e.target===d){const box=d.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close()}}
+          }
+
+          END_FILE
+          cat > style.css <<'END_FILE'
+          :root{--bg:#fffdfb;--ink:#333344;--nav:#252842;--muted:#67647b;--surface:#f3eff1;--gold:#ab825e;--stroke:#dcd7df;--type:1.25rem;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","Noto Serif SC","SimSun",serif;--sans:"PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif}
+          :root[data-sky=night]{--bg:#171a2a;--ink:#e4dfe6;--nav:#fff8ee;--muted:#c0b8cf;--gold:#cca97e;--stroke:#4e4e62;--surface:#272a3d;color-scheme:dark}
+          *{box-sizing:border-box}
+          html{scroll-behavior:smooth}
+          body,h1,h2,p,fieldset{margin:0}
+          body{background:var(--bg);color:var(--ink);font-family:var(--serif);-webkit-font-smoothing:antialiased}
+          ::selection{background:#dfd3ef;color:#26233c}
+          a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+          button{border:none;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-width:42px;min-height:44px;border-radius:24px}
+          button:hover{background:#8887ad24}
+          button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+          svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+          .defs{position:absolute;width:0;height:0}
+          header{position:absolute;z-index:2;width:100%;color:var(--nav)}
+          nav,.name,.tools,.dialoghead,.choices{display:flex;align-items:center}
+          nav{justify-content:space-between;padding:24px 5.3vw}
+          .name{font-size:1.5rem;font-weight:700;letter-spacing:.15em;gap:9px}
+          [data-sky=night] .name img{filter:brightness(0) invert(1)}
+          .tools{gap:9px}
+          #list{font:500 1.03rem var(--sans);letter-spacing:.06em;padding:0 12px}
+          #font{font:1.48rem Georgia,serif}
+          .split{width:1px;height:20px;background:currentColor;opacity:.28;margin-right:5px}
+          .cover{height:clamp(370px,34.4vw,650px);position:relative;isolation:isolate;color:var(--nav);display:grid;place-items:center;overflow:hidden}
+          picture,picture img,.cover:after{display:block;width:100%;height:100%;inset:0;position:absolute;z-index:-1}
+          picture img{object-fit:fill}
+          .cover:after{content:"";background:linear-gradient(transparent 83%,var(--bg) 100%)}
+          [data-sky=night] .cover:after{background:linear-gradient(#12182c90,#221e42aa 53%,#1c1b3444 80%,var(--bg) 100%)}
+          [data-sky=night] picture img{filter:saturate(.85) brightness(.8)}
+          .title{text-align:center;transform:translateY(-5%);width:100%}
+          h1{font-size:clamp(1.95rem,3.12vw,3.6rem);letter-spacing:.075em;font-weight:600;line-height:1.5;text-indent:.5em}
+          .meta{margin-top:clamp(14px,1.5vw,32px);display:flex;justify-content:center;align-items:center;gap:17px;color:#514b60;font:1rem/1.6 var(--serif);letter-spacing:.1em}
+          [data-sky=night] .meta{color:var(--ink)}
+          .meta:before,.meta:after{content:"";width:46px;height:1px;background:currentColor;opacity:.47}
+          .writing{font-size:var(--type);letter-spacing:.055em;line-height:2.07;text-align:center;margin:clamp(28px,3.3vw,65px) auto 0;width:min(91%,37em);line-break:strict}
+          p{text-wrap:balance;margin:0 auto 1.35em}
+          p:nth-child(7),p:nth-child(13),p:nth-child(20){margin-top:2.4em}
+          [data-size=small]{--type:1.0625rem}
+          [data-size=large]{--type:1.4375rem}
+          [data-size=extra]{--type:1.66rem}
+          [data-font=sans] .writing,[data-face=sans]{font-family:var(--sans)}
+          footer{text-align:center;padding:20px 0 75px;color:var(--muted);font-size:.94rem;letter-spacing:.12em}
+          .stars{display:block;width:95px;height:32px;margin:0 auto 30px;stroke:none;fill:var(--gold)}
+          footer a{padding:10px}
+          footer a:hover{text-decoration:underline;text-underline-offset:5px}
+          dialog{border:1px solid var(--stroke);color:var(--ink);background:var(--bg);border-radius:18px;width:min(90vw,410px);padding:22px 27px 28px;box-shadow:0 10px 80px #29274623}
+          dialog::backdrop{background:#26223e50;backdrop-filter:blur(4px)}
+          .dialoghead{justify-content:space-between}
+          h2{font-size:1.35rem;letter-spacing:.08em}
+          .dialoghead button{margin-right:-12px}
+          fieldset{padding:0;border:none;margin-top:17px}
+          legend{font: .94rem var(--sans);color:var(--muted);margin-bottom:10px}
+          .choices{gap:8px}
+          .choices button{flex:1;border-radius:8px;background:var(--surface)}
+          .choices [aria-pressed=true]{background:var(--nav);color:var(--bg)}
+          @media(max-width:1000px){nav{padding:17px 4vw}.name{font-size:1.3rem}.writing{width:min(87%,34em)}}
+          @media(max-width:700px){
+          :root:not([data-size]),[data-size=medium]{--type:1.125rem}
+          nav{padding:11px 14px 11px 17px}.name{font-size:1.125rem;gap:5px;letter-spacing:.12em}.name img{width:26px;height:29px}
+          .tools{gap:0}#list{font-size:.925rem;padding:0 7px;gap:5px}.split{margin:0 4px;height:15px}#font{font-size:1.3rem}button{min-width:37px}svg{width:19px;height:19px}
+          .cover{height:clamp(355px,100vw,510px)}.title{transform:translateY(-1%)}
+          h1{letter-spacing:.025em;font-size:clamp(1.4rem,6.45vw,2.35rem);line-height:1.55;text-indent:0}
+          .meta{font-size:.86rem;gap:11px;margin-top:14px}.meta:before,.meta:after{width:30px}
+          .writing{width:88%;letter-spacing:.025em;line-height:2.03;margin-top:24px}
+          .cover:after{background:linear-gradient(transparent 91%,var(--bg) 100%)}
+          .writing br{display:none}
+          p{margin-bottom:1.4em}
+          }
+          @media(max-width:365px){h1{font-size:6.4vw}.name{letter-spacing:.03em}#list svg{display:none}}
+          @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+          @media(min-width:701px) and (max-width:1710px){
+          .cover{background:#cdcbee;height:clamp(403px,calc(34vw + 42px),650px)}
+          picture{top:44px;height:calc(100% - 44px);mask-image:linear-gradient(transparent,#000 8%)}
+          .title{transform:translateY(4%)}
+          }
+          @media(min-width:701px) and (max-width:885px){ h1{font-size:3.5vw} }
+          br.small{display:none}
+          @media(max-width:700px){h1{font-size:min(6vw,2.35rem);text-indent:.45em}.writing p:nth-child(3) br{display:inline}}
+          @media(max-width:430px){.writing br.small{display:inline}}
+          #list,.more{display:inline-flex;align-items:center;gap:9px;min-height:44px}
+          #list:hover,.story:hover .more{text-decoration:underline;text-underline-offset:6px}
+          .sep{margin-inline:10px}
+          .home h1{font-size:clamp(2.25rem,3.55vw,3.65rem);letter-spacing:.24em;text-indent:.24em}
+          .home .meta{margin-top:14px;gap:0;color:#846955}
+          .home .meta .stars{width:70px;height:21px;fill:currentColor;margin:0}
+          .home .meta::after,.home .meta::before{width:62px}
+          .home .cover{height:clamp(350px,30.7vw,605px)}
+          .entries,.endmark{width:min(88%,930px);margin:0 auto}
+          .story{display:grid;grid-template-columns:38% 1fr;align-items:center;gap:6.2%;padding:clamp(40px,4vw,70px) 0}
+          .story img{width:100%;height:auto;mix-blend-mode:multiply;transition:transform .35s ease}
+          [data-sky=night] .story img{mix-blend-mode:normal;mask-image:radial-gradient(ellipse,#000 48%,transparent 71%);filter:brightness(.82)}
+          .byline,.more{font-size:.94rem;letter-spacing:.09em;color:var(--muted)}
+          .byline span{color:#895f41}
+          [data-sky=night] .byline span{color:var(--gold)}
+          .byline time:before{content:"";display:inline-block;height:1px;width:24px;background:var(--gold);margin:0 13px;vertical-align:middle}
+          .summary h2{font-size:clamp(1.31rem,2.24vw,1.9rem);line-height:1.52;letter-spacing:.04em;color:var(--nav);margin:15px 0}
+          .summary p{font-size:max(1rem,calc(var(--type) * .875));line-height:1.95;letter-spacing:.04em;text-wrap:pretty;margin:0;color:var(--ink)}
+          [data-font=sans] .summary p{font-family:var(--sans)}
+          .more{margin-top:10px;color:var(--nav);font-weight:600}
+          .more svg{width:19px;height:19px}
+          .endmark{padding-bottom:54px;display:flex;align-items:center;gap:12px}
+          .endmark .stars{margin:0;width:70px;height:21px}
+          .endmark::before,.endmark::after{content:"";height:1px;flex:1;background:var(--stroke)}
+          @media(hover:hover) and (prefers-reduced-motion:no-preference){.story:hover img{transform:scale(1.025)}}
+          @media(max-width:700px){
+          .home .cover{height:clamp(300px,80vw,435px)}
+          .home h1{font-size:2rem}
+          .home .meta{margin-top:9px}
+          .home .title{transform:translateY(10%)}
+          .entries,.endmark{width:90%}
+          .story{display:flex;flex-direction:column;gap:20px;text-align:center;padding:30px 0 23px}
+          .story img{width:min(63%,255px)}
+          .summary h2{font-size:min(5.8vw,1.65rem);margin:10px 0 13px}
+          .summary p{letter-spacing:.01em;text-wrap:balance}
+          .byline{font-size:.876rem}
+          }
+          .story + .story{border-top:1px solid var(--stroke)}
+          .story img.hymn-art,.home .story img.hymn-art{
+            aspect-ratio:3/2;object-fit:cover;object-position:50% 100%;
+            mask-image:linear-gradient(90deg,transparent,black 6%,black 94%,transparent),linear-gradient(transparent,black 14%,black 94%,transparent);
+            mask-composite:intersect
+          }
+          .hymn .cover{background:#e4d6e8}
+          .hymn picture{top:0;height:100%;mask-image:none}
+          .hymn .cover:after{background:linear-gradient(#f7eff780,transparent 22%,transparent 88%,var(--bg))}
+          [data-sky=night] .hymn .cover:after{background:linear-gradient(#12182cb0,#221e42ad 53%,#1c1b3455 82%,var(--bg))}
+          .hymn h1{font-size:clamp(2rem,3.5vw,3.7rem);text-indent:.14em;letter-spacing:.14em}
+          .hymn .title{transform:translateY(-5%)}
+          .subtitle{margin-top:.72em;font-size:clamp(1rem,1.24vw,1.4rem);letter-spacing:.08em;line-height:1.75}
+          .hymn .meta{font-size:.94rem;margin-top:1em}
+          .hymn .writing p{margin-top:0}
+          .pause{color:var(--gold);margin:1.85em auto 2.4em;font-size:1.15em}
+          .hymn strong{color:var(--nav);font-weight:700}
+          @media(max-width:700px){
+          .hymn h1{font-size:clamp(1.85rem,7.9vw,2.25rem)}
+          .hymn .title{transform:translateY(4%)}
+          .subtitle{font-size:clamp(.89rem,4vw,1.09rem);letter-spacing:.02em}
+          .hymn .meta{font-size:.86rem}
+          }
+          END_FILE
+          sha256sum -c <<'CHECKSUMS'
+          f97e664bd4cfad614768cafa63fac4d392a45d12baf5fb2ae5c807f1eefd4b19  chapel.png
+          1453a7ea3a8eeba89b772f0556d099166edcb07065bc945c03d86f140b5d8181  journal.png
+          3a603e2feeeba263463963d076047a234f39ed0b20f423782cc2756b8c3cf0db  winter.png
+          71e8c52a708419ddf944b55a4db2dac528253d69f6c16439fa7583836a0afb9f  hymn/pews.png
+          9d25f4cfb43ac650c68ab6b887687ce1ecbfd287667a54ae2ecf484f4ae68836  hymn/spring.png
+          CHECKSUMS
+          touch .nojekyll
+          git add .
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m 'Publish 小小天地 with both essays and illustrations'
+          git push origin HEAD:main
