@@ -14,6 +14,16 @@
 .home .title h1{font-size:clamp(1.85rem,3.5vw,3.65rem);letter-spacing:.085em;text-indent:.085em}
 .home .collection{font:1.1rem/1.65 var(--serif);letter-spacing:.22em;text-indent:.22em;margin-top:.85em}
 @media(max-width:700px){.home .title h1{font-size:min(7.1vw,2.2rem);letter-spacing:.055em;text-indent:.055em}.home .collection{font-size:min(3.65vw,1.04rem);letter-spacing:.16em}.home .title{transform:translateY(-5%)}}
+
+.home .title{transform:translateY(5%)}
+.book-download{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;margin-top:1.12rem;padding:.65rem 1.15rem;min-height:46px;border:1px solid #71637c70;border-radius:40px;background:#fffdf9dc;color:#332d49;font:600 1rem/1.45 var(--serif);text-decoration:none;letter-spacing:.04em;box-shadow:0 3px 12px #4230540d}
+.book-download svg{width:18px;height:18px;flex:none}
+.book-download small{padding-left:.65rem;border-left:1px solid #817a8a66;font:400 .82rem/1.2 var(--sans);letter-spacing:.02em}
+.book-download:hover{background:#fff}
+.book-download:focus-visible{outline:2px solid var(--nav);outline-offset:4px}
+[data-sky=night] .book-download{background:#1e2038e6;color:#fff9f1;border-color:#fff9f19c}
+[data-sky=night] .book-download:hover{background:#36374c}
+@media(max-width:700px){.home .title{transform:translateY(6%)}.book-download{margin-top:.8rem;padding:.55rem 1rem;font-size:.95rem;min-height:44px}}
 </style>
 </head>
 <body id="top" class="home">
@@ -41,6 +51,7 @@
 <h1>沉默、徘徊与孤独的泪</h1>
 <div class="collection">一个女孩写给上帝的哀歌</div>
 <div class="meta" aria-hidden="true"><svg class="stars"><use href="#stars"/></svg></div>
+<a class="book-download" href="/laments.pdf" download="沉默、徘徊与孤独的泪.pdf" aria-label="下载 PDF《沉默、徘徊与孤独的泪》，39 页，7 MB"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>下载 PDF<small>39 页 · 7 MB</small></a>
 </div>
 </div>
 <section aria-label="诗集目录" class="entries">
