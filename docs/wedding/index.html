@@ -9,7 +9,7 @@
 <link rel="icon" href="/feather.svg">
 <link rel="stylesheet" href="/style.css">
 <script>try{if(localStorage.sky==='night')document.documentElement.dataset.sky='night';document.documentElement.dataset.size=localStorage.typeSize||'medium'}catch{}</script>
-<script src="/read.js" defer></script>
+<script src="/read.js?v=4" defer></script>
 <style>
 .wedding .cover{height:clamp(340px,33.33vw,850px)}
 .wedding picture img{object-fit:cover;object-position:43% 45%}
@@ -37,9 +37,9 @@
 </svg>
 <header>
 <nav aria-label="文集与阅读">
-<a class="name" href="/"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
+<a class="name" href="/?v=4"><img src="/feather.svg" alt="" width="34" height="34">小小天地</a>
 <div class="tools">
-<a id="list" href="/"><svg aria-hidden="true"><use href="#pages"/></svg>目录</a><span class="split"></span>
+<a id="list" href="/?v=4"><svg aria-hidden="true"><use href="#pages"/></svg>目录</a><span class="split"></span>
 <button id="font" aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">Aa</button>
 <button id="mode" aria-label="夜间模式"><svg aria-hidden="true"><use href="#moon"/></svg></button>
 </div></nav>
@@ -110,7 +110,7 @@
 </div>
 </div>
 </article>
-<footer><svg aria-hidden="true" class="stars"><use href="#stars"/></svg><a href="/">返回目录</a><span class="sep" aria-hidden="true">·</span><a href="#top">回到篇首</a></footer>
+<footer><svg aria-hidden="true" class="stars"><use href="#stars"/></svg><a href="/?v=4">返回目录</a><span class="sep" aria-hidden="true">·</span><a href="#top">回到篇首</a></footer>
 </main>
 <dialog id="prefs" aria-labelledby="pt"><div class="dialoghead"><h2 id="pt">阅读设置</h2><button aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
 <fieldset><legend>正文字号</legend><div class="choices"><button data-opt="small">小</button><button data-opt="medium">标准</button><button data-opt="large">大</button><button data-opt="extra">特大</button></div></fieldset>
