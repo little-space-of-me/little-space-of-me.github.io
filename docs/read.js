@@ -30,15 +30,15 @@ for(const b of document.querySelectorAll('.choices button'))b.onclick=()=>{
 }
 
 // Use the current edition of the contents when leaving an essay.
-const contentsUrl = '/?v=4';
-for (const link of document.querySelectorAll('header a[href="/"], footer a[href="/"]')) {
+const contentsUrl = '/?v=5';
+for (const link of document.querySelectorAll('header a[href="/"], footer a[href="/"], header a[href^="/?v="], footer a[href^="/?v="]')) {
   link.setAttribute('href', contentsUrl);
 }
 
 // Back/forward navigation can restore a contents page from before publication.
 window.addEventListener('pageshow', () => {
-  if (document.querySelector('.entries') && !document.getElementById('wedding-title')
-      && location.search !== '?v=4') {
+  if (document.querySelector('.entries') && (!document.getElementById('wedding-title') || document.querySelector('.story[aria-labelledby="prayer-title"] .byline span')?.textContent === '祷告')
+      && location.search !== '?v=5') {
     location.replace(contentsUrl + location.hash);
   }
 });
