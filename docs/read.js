@@ -29,3 +29,16 @@ for(const b of document.querySelectorAll('.choices button'))b.onclick=()=>{
  d.onclick=e=>{if(e.target===d){const box=d.getBoundingClientRect();if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)d.close()}}
 }
 
+// Use the current edition of the contents when leaving an essay.
+const contentsUrl = '/?v=4';
+for (const link of document.querySelectorAll('header a[href="/"], footer a[href="/"]')) {
+  link.setAttribute('href', contentsUrl);
+}
+
+// Back/forward navigation can restore a contents page from before publication.
+window.addEventListener('pageshow', () => {
+  if (document.querySelector('.entries') && !document.getElementById('wedding-title')
+      && location.search !== '?v=4') {
+    location.replace(contentsUrl + location.hash);
+  }
+});
